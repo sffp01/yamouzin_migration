@@ -1,0 +1,21 @@
+schema_version: 1
+doctype: Supplier
+source: {view: v_supplier}
+key: src_key
+submit: false
+
+fields:
+  supplier_name: 
+    source: supplier_name
+  supplier_group:
+    source: supplier_group
+    value_map: {"01": Local, "02": Overseas}   # 02는 현업 확인 완료 (2026-xx-xx)
+    default: All Supplier Groups
+  supplier_type:
+    source: supplier_type
+    default: Company
+  Payment Terms Template:
+    source: payment_terms_template
+    default: 익월 # 데이터가 없는 경우 익월로 통일
+  Tax ID:
+    source: tax_id

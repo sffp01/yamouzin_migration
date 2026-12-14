@@ -31,3 +31,51 @@ Pre-commit is configured to use the following tools for checking and formatting 
 ### License
 
 mit
+
+
+schema_extractor.py
+
+특정 DocType 추출
+```py
+bench --site development.localhost execute \
+    yamouzin_migration.schema_extractor.export_one \
+    --kwargs '{"doctype":"Supplier"}'
+```
+
+특정 DocType 추출
+```
+bench --site development.localhost execute \
+    yamouzin_migration.schema_extractor.export_all
+```
+
+표준 DocType만 추출
+```
+bench --site development.localhost execute \
+    yamouzin_migration.schema_extractor.export_all \
+    --kwargs '{"include_custom":false}'
+```
+
+mapping_generator.py
+
+Mapping 파일 생성
+```py
+bench --site development.localhost execute \
+    yamouzin_migration.mapping_generator.run \
+    --kwargs '{"doctype":"Supplier","csv_file":"supplier.csv","source_key":"src_key"}'
+```
+
+migration_loader.py
+
+저장 없는 검증 실행
+```py
+bench --site development.localhost execute \
+    yamouzin_migration.migration_loader.run \
+    --kwargs '{"doctype":"Supplier","dry_run":True}'
+```
+
+실제 데이터 저장
+```py
+bench --site development.localhost execute \
+    yamouzin_migration.migration_loader.run \
+    --kwargs '{"doctype":"Supplier","dry_run":False,"commit_every":1}'
+```
